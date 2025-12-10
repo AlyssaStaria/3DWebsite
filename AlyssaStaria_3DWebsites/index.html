@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Core Competencies</title>
+
+    <!--link to a-frame library - CDN -->
+    <script src="//aframe.io/releases/1.1.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+    
+    <!--library for events setting on panels-->
+    <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
+    <!--environment component-->
+    <script src="//unpkg.com/aframe-environment-component@1.0.0/dist/aframe-environment-component.min.js"></script>
+  </head>
+
+  <body>
+    <!--all 3D elements go inside of a scene tag-->
+    <a-scene>
+      <!---------------------- PRELOADING FILES ---------------->
+      <a-assets>
+        <!----3D Models ---->
+        <a-asset-item
+          id="room"
+          src="3dAssets/models/terrain/room.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="groundMesh"
+          src="3dAssets/models/terrain/ground.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="beaver"
+          src="3dAssets/models/beaver.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="bee"
+          src="3dAssets/models/bee.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="bison"
+          src="3dAssets/models/bison.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="dragonfly"
+          src="3dAssets/models/dragonfly.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="eagle"
+          src="3dAssets/models/eagle.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="tree"
+          src="3dAssets/models/tree.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="wolf"
+          src="3dAssets/models/wolf.gltf"
+        ></a-asset-item>
+
+        <a-entity gltf-model="#room" shadow="receive:true"></a-entity>
+
+        <!-- Images -->
+
+        <img id="beaverPoster" src="3dAssets/images/Beaver.png" />
+        <img id="beePoster" src="3dAssets/images/Bee.png" />
+        <img id="bisonPoster" src="3dAssets/images/Bison.png" />
+        <img id="dragonflyPoster" src="3dAssets/images/Dragonfly.png" />
+        <img id="eaglePoster" src="3dAssets/images/Eagle.png" />
+        <img id="treePoster" src="3dAssets/images/Tree.png" />
+        <img id="wolfPoster" src="3dAssets/images/Wolf.png" />
+
+        <!-- audio -->
+        <audio id="clickSound" src="3dAssets/audio/click.ogg"></audio>
+        <audio id="spatialAudio" src="3dAssets/audio/SpatialAudio.wav"></audio>
+        <!-- images -->
+      </a-assets>
+
+       <!--Poster Popup--> 
+      <a-box
+        id="beaverPosterFrame"
+        height="7"
+        width="2"
+        depth="0.01"
+        material="shader: flat; src:#beaverPoster"
+        scale="0.8 0.4 0.1"
+        position="0 -100 0"
+        rotation="0 -60.451 0"
+        event-set__mouseenter="_target:#ring; color:#9404E8;"
+        event-set__mouseleave="_target:#ring; color:#1E97B8;"
+        event-set__click="position:0, -100, 0;"
+      ></a-box>
+
+      <a-box
+        id="beePosterFrame"
+        height="7"
+        width="2"
+        depth="0.01"
+        material="shader: flat; src:#beePoster"
+        scale="0.8 0.4 0.1"
+        position="0 -100 0"
+        rotation="0 -80 0"
+        event-set__mouseenter="_target:#ring; color:#9404E8;"
+        event-set__mouseleave="_target:#ring; color:#1E97B8;"
+        event-set__click="position:0, -100, 0;"
+      ></a-box>
+
+       <a-box
+        id="bisonPosterFrame"
+        height="7"
+        width="2"
+        depth="0.01"
+        material="shader: flat; src:#bisonPoster"
+        scale="0.8 0.4 0.1"
+        position="0 -100 0"
+        rotation="0 152 0"
+        event-set__mouseenter="_target:#ring; color:#9404E8;"
+        event-set__mouseleave="_target:#ring; color:#1E97B8;"
+        event-set__click="position:0, -100, 0;"
+      ></a-box>
+
+      <a-box
+        id="dragonflyPosterFrame"
+        height="7"
+        width="2"
+        depth="0.01"
+        material="shader: flat; src:#dragonflyPoster"
+        scale="0.8 0.4 0.1"
+        position="0 -100 0"
+        rotation="0 -1.407 0"
+        event-set__mouseenter="_target:#ring; color:#9404E8;"
+        event-set__mouseleave="_target:#ring; color:#1E97B8;"
+        event-set__click="position:0, -100, 0;"
+      ></a-box>
+
+      <a-box
+        id="eaglePosterFrame"
+        height="7"
+        width="2"
+        depth="0.01"
+        material="shader: flat; src:#eaglePoster"
+        scale="0.8 0.4 0.1"
+        position="0 -100 0"
+        rotation="0 20.192 0"
+        event-set__mouseenter="_target:#ring; color:#9404E8;"
+        event-set__mouseleave="_target:#ring; color:#1E97B8;"
+        event-set__click="position:0, -100, 0;"
+      ></a-box>
+
+      <a-box
+        id="wolfPosterFrame"
+        height="7"
+        width="2"
+        depth="0.01"
+        material="shader: flat; src:#wolfPoster"
+        scale="0.8 0.4 0.1"
+        position="0 -100 0"
+        rotation="0 37.447 0"
+        event-set__mouseenter="_target:#ring; color:#9404E8;"
+        event-set__mouseleave="_target:#ring; color:#1E97B8;"
+        event-set__click="position:0, -100, 0;"
+      ></a-box>
+
+      <a-box
+        id="treePosterFrame"
+        height="7"
+        width="2"
+        depth="0.01"
+        material="shader: flat; src:#treePoster"
+        scale="0.8 0.4 0.1"
+        position="0 -100 0"
+        rotation="0 -99.482 0"
+        event-set__mouseenter="_target:#ring; color:#9404E8;"
+        event-set__mouseleave="_target:#ring; color:#1E97B8;"
+        event-set__click="position:0, -120.989, 0;"
+      ></a-box>
+
+      <!---------------------- BUILDING THE SCENE -------------->
+
+      <a-entity
+        gltf-model="#room"
+        scale="0.75 0.75 0.75"
+        position="0 0 0"
+        shadow="receive:true"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#groundMesh"
+        scale="0.73 0.73 0.73"
+        position="0 0 0"
+        nav-mesh
+        visible="false"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#beaver"
+        scale="0.75 0.75 0.75"
+        position="0 0 0"
+        shadow="receive:true"
+        event-set__mouseenter="_target:#ring; color:#FB0BFF; scale:1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#0BFBFF; scale:1 1 1"
+        event-set__click="_target: #beaverPosterFrame; position:6.462 1.5 -3.109;"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#bee"
+        scale="0.75 0.75 0.75"
+        position="0 0 0"
+        shadow="receive:true"
+        event-set__mouseenter="_target:#ring; color:#FB0BFF; scale:1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#0BFBFF; scale:1 1 1"
+        event-set__click="_target: #beePosterFrame; position:-7 1.5 0.5;"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#bison"
+        scale="0.75 0.75 0.75"
+        position="0 0 0"
+        shadow="receive:true"
+        event-set__mouseenter="_target:#ring; color:#FB0BFF; scale:1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#0BFBFF; scale:1 1 1"
+        event-set__click="_target: #bisonPosterFrame; position:-4 1.5 5.2;"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#dragonfly"
+        scale="0.75 0.75 0.75"
+        position="0 0 0"
+        shadow="receive:true"
+        event-set__mouseenter="_target:#ring; color:#FB0BFF; scale:1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#0BFBFF; scale:1 1 1"
+        event-set__click="_target: #dragonflyPosterFrame; position:1.605 1.5 -6.103;"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#eagle"
+        scale="0.75 0.75 0.75"
+        position="0 0 0"
+        shadow="receive:true"
+        event-set__mouseenter="_target:#ring; color:#FB0BFF; scale:1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#0BFBFF; scale:1 1 1"
+        event-set__click="_target: #eaglePosterFrame; position:1.930 1.5 5.989;"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#tree"
+        scale="0.75 0.75 0.75"
+        position="0 0 0"
+        shadow="receive:true"
+        sound="src:#spatialAudio; autoplay:false; on:click;"
+        event-set__mouseenter="_target:#ring; color:#FB0BFF; scale:1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#0BFBFF; scale:1 1 1"
+        event-set__click="_target: #treePosterFrame; position:6.049 1.5 2.681;"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#wolf"
+        scale="0.75 0.75 0.75"
+        position="-2.586 0.457 -5.550"
+        shadow="receive:true"
+        event-set__mouseenter="_target:#ring; color:#FB0BFF; scale:1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#0BFBFF; scale:1 1 1"
+        event-set__click="_target: #wolfPosterFrame; position:-3.612 1.5 -4.239;"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 3000, easing: linear; startEvents:click;"
+        
+      ></a-entity>
+      
+      
+
+      
+     
+      <!----------------------Lights----------------->
+      <a-entity light="type:ambient; color:#221783FF; intensity:1;"></a-entity>
+
+      <!----------------------camera rig ------------>
+      <a-entity id="rig" movement-controls="constrainToNavMesh:true">
+        <!--add a camera-->
+        <a-entity camera position="0 1 0" look-controls>
+          <a-cursor
+            id="ring"
+            color="#0BFBFF"
+            sound="on:click; src:#clickSound"
+          ></a-cursor>
+        </a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
